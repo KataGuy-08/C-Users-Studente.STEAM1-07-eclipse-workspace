@@ -1,0 +1,87 @@
+package ripasso;
+
+import java.util.Scanner;
+
+public class TestLibro {
+    public static void main(String[] args) {
+        Scanner tastiera = new Scanner(System.in);
+
+        System.out.println("Quanti libro vuoi inserire? ");
+        int n = tastiera.nextInt();
+        tastiera.nextLine();
+
+        if (n > 10 || n < 0) {
+            System.out.println("Puoi inserire al masimo 10 libri");
+            return;
+        }
+
+        Libro[] Libreria = new Libro[10];
+        int quanti = n;
+
+        for (int i = 0; i < quanti; i++) {
+            Libreria[i] = new Libro();
+            Libreria[i].Inserisci();
+            Libreria[i].Visualizza();
+        }
+
+        int scelta = -1;
+        while (scelta != 0) {
+            System.out.println("\n--- MENU ---");
+            System.out.println("1. Visualizza i libri");
+            System.out.println("2. Aggiorna dati libro");
+            System.out.println("3. Cancella libro");
+            System.out.println("4. Aggiungi libro");
+            System.out.println("5. Media dei prezzi");
+            System.out.println("0. Esci");
+            scelta = tastiera.nextInt();
+            tastiera.nextLine();
+
+            if (scelta == 1) {
+                for (int i = 0; i < quanti; i++) {
+                    System.out.println((i + 1) + ". " + Libreria[i].toString());
+                }
+            }
+
+            if (scelta == 2) {
+                System.out.println("Quale libro vuoi aggiornare (numero)?");
+                int idx = tastiera.nextInt() - 1;
+                tastiera.nextLine();
+                if (idx >= 0 && idx < quanti) {
+                    Libreria[idx].Inserisci();
+                }
+            }
+
+            if (scelta == 3) {
+                System.out.println("Quale libro vuoi cancellare (numero)?");
+                int idx = tastiera.nextInt() - 1;
+                tastiera.nextLine();
+                if (idx >= 0 && idx < quanti) {
+                    for (int i = idx; i < quanti - 1; i++) {
+                        Libreria[i] = Libreria[i + 1];
+                    }
+                    quanti--;
+                    System.out.println("Libro cancellato");
+                }
+            }
+
+            if (scelta == 4) {
+                if (quanti < 10) {
+                    Libreria[quanti] = new Libro();
+                    Libreria[quanti].Inserisci();
+                    quanti++;
+                } else {
+                    System.out.println("La libreria è piena");
+                }
+            }
+
+            if (scelta == 5) {
+                double somma = 0;
+                for (int i = 0; i < quanti; i++) {
+                    somma += Libreria[i].getPrezzo();
+                }
+                double media = somma / quanti;
+                System.out.println("Il prezzo medio dei libri è: " + media + "€");
+            }
+        }
+    }
+}
